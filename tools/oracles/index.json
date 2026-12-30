@@ -1,0 +1,1292 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nz-familyboost",
+  "cases": [
+    {
+      "id": "r0-case1-default-30k-2600",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Income NZ$30,000/qtr <= NZ$35,000 -> 0 abatement; 40% of NZ$2,600 = NZ$1,040.00/qtr (NZ$80/wk equiv., NZ$1,560 OOP)."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "30000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "2600.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "3000000",
+        "netEligibleFeeCents": "260000",
+        "unabatedFeeCreditCents": "104000",
+        "completeExcessDollars": "0",
+        "abatementCents": "0",
+        "incomeAbatedCapCents": "156000",
+        "quarterlyCreditCents": "104000",
+        "weeklyCreditEquivCents": "8000",
+        "annualCreditEstCents": "416000",
+        "netOutOfPocketQuarterCents": "156000",
+        "effectiveRebateBps": "4000",
+        "inAbatementZone": false,
+        "atOrAboveUpperCutoff": false,
+        "capIsBinding": false
+      }
+    },
+    {
+      "id": "r0-case2-threshold-cap-35k-4550",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Exact NZ$35,000/qtr threshold -> 0 abatement; 40% of NZ$4,550 = NZ$1,820, capped at NZ$1,560.00 household ceiling."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "35000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "4550.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "2",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "0",
+        "abatementCents": "0",
+        "incomeAbatedCapCents": "156000",
+        "unabatedFeeCreditCents": "182000",
+        "quarterlyCreditCents": "156000",
+        "weeklyCreditEquivCents": "12000",
+        "annualCreditEstCents": "624000",
+        "netOutOfPocketQuarterCents": "299000",
+        "capIsBinding": true,
+        "feeExceeds3900Cap": true
+      }
+    },
+    {
+      "id": "r0-case3-mid-abate-45k-3900",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: NZ$45,000/qtr -> 10,000 complete dollars x 7c = NZ$700 abatement -> cap NZ$860.00 < NZ$1,560 fee share -> NZ$860.00/qtr."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "45000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "10000",
+        "abatementCents": "70000",
+        "incomeAbatedCapCents": "86000",
+        "unabatedFeeCreditCents": "156000",
+        "quarterlyCreditCents": "86000",
+        "weeklyCreditEquivCents": "6615",
+        "annualCreditEstCents": "344000",
+        "netOutOfPocketQuarterCents": "304000",
+        "inAbatementZone": true,
+        "capIsBinding": true
+      }
+    },
+    {
+      "id": "r0-case4-floor-42500-75-fee-binds",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: s MH 5(2) floor(42500.75 - 35000) = 7,500 complete dollars -> NZ$525 abatement -> cap NZ$1,035; 40% of NZ$2,000 = NZ$800 binds."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "42500.75",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "2000.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "7500",
+        "abatementCents": "52500",
+        "incomeAbatedCapCents": "103500",
+        "unabatedFeeCreditCents": "80000",
+        "quarterlyCreditCents": "80000",
+        "weeklyCreditEquivCents": "6154",
+        "netOutOfPocketQuarterCents": "120000",
+        "inAbatementZone": true,
+        "capIsBinding": false
+      }
+    },
+    {
+      "id": "r0-case5a-cliff-57285",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5a: NZ$57,285/qtr -> 22,285 x 7c = NZ$1,559.95 abatement -> NZ$0.05 credit."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "57285.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "2",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "22285",
+        "abatementCents": "155995",
+        "incomeAbatedCapCents": "5",
+        "quarterlyCreditCents": "5",
+        "weeklyCreditEquivCents": "0",
+        "annualCreditEstCents": "20",
+        "netOutOfPocketQuarterCents": "389995",
+        "atOrAboveUpperCutoff": false,
+        "inAbatementZone": true
+      }
+    },
+    {
+      "id": "r0-case5b-cliff-57286-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5b: NZ$57,286/qtr -> s MH 5(3) statutory abatement capped at exact NZ$1,560.00 -> NZ$0.00 credit."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "57286.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "2",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "22286",
+        "abatementCents": "156000",
+        "incomeAbatedCapCents": "0",
+        "quarterlyCreditCents": "0",
+        "weeklyCreditEquivCents": "0",
+        "annualCreditEstCents": "0",
+        "netOutOfPocketQuarterCents": "390000",
+        "atOrAboveUpperCutoff": true,
+        "inAbatementZone": false
+      }
+    },
+    {
+      "id": "cliff-57285-99-floor-keeps-5c",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "s MH 5(2) floor at NZ$57,285.99 remains 22,285 complete excess dollars -> NZ$1,559.95 abatement -> NZ$0.05 credit."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "57285.99",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "22285",
+        "abatementCents": "155995",
+        "quarterlyCreditCents": "5",
+        "atOrAboveUpperCutoff": false
+      }
+    },
+    {
+      "id": "threshold-35000-99-zero-abatement",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "s MH 5(2) floor at NZ$35,000.99 yields 0 complete excess dollars -> NZ$0.00 abatement -> full NZ$1,560.00."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "35000.99",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "0",
+        "abatementCents": "0",
+        "incomeAbatedCapCents": "156000",
+        "quarterlyCreditCents": "156000",
+        "inAbatementZone": true
+      }
+    },
+    {
+      "id": "threshold-35001-00-7c-abatement",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "s MH 5(2) first complete dollar over NZ$35,000 reduces cap by 7c to NZ$1,559.93."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "35001.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "completeExcessDollars": "1",
+        "abatementCents": "7",
+        "incomeAbatedCapCents": "155993",
+        "quarterlyCreditCents": "155993"
+      }
+    },
+    {
+      "id": "exact-3900-fee-full-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "40% of exact NZ$3,900.00/qtr (NZ$300/wk) = NZ$1,560.00, not exceeding cap."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "25000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q1_apr_jun"
+      },
+      "expected": {
+        "unabatedFeeCreditCents": "156000",
+        "quarterlyCreditCents": "156000",
+        "feeExceeds3900Cap": false,
+        "capIsBinding": false
+      }
+    },
+    {
+      "id": "fee-3900-01-exceeds-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "NZ$3,900.01 x 0.40 = 1560.004 -> rounds HALF_UP to NZ$1,560.00."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "25000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.01",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q1_apr_jun"
+      },
+      "expected": {
+        "unabatedFeeCreditCents": "156000",
+        "quarterlyCreditCents": "156000",
+        "feeExceeds3900Cap": true,
+        "capIsBinding": false
+      }
+    },
+    {
+      "id": "fee-3900-02-half-up-cap-binds",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "NZ$3,900.02 x 0.40 = 1560.008 -> 1560.01 > 1560.00 cap binds."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "25000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.02",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q1_apr_jun"
+      },
+      "expected": {
+        "unabatedFeeCreditCents": "156001",
+        "quarterlyCreditCents": "156000",
+        "capIsBinding": true
+      }
+    },
+    {
+      "id": "zero-income-zero-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Zero income and zero ECE fees yields NZ$0.00 credit and 0 bps effective rebate."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "0.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "0.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q1_apr_jun"
+      },
+      "expected": {
+        "quarterlyCreditCents": "0",
+        "netOutOfPocketQuarterCents": "0",
+        "effectiveRebateBps": "0",
+        "capIsBinding": false
+      }
+    },
+    {
+      "id": "zero-income-3000-fee",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Zero income household with NZ$3,000/qtr eligible fees -> 40% = NZ$1,200.00."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "0.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3000.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q2_jul_sep"
+      },
+      "expected": {
+        "quarterlyCreditCents": "120000",
+        "netOutOfPocketQuarterCents": "180000",
+        "effectiveRebateBps": "4000"
+      }
+    },
+    {
+      "id": "winz-subsidy-deduction-quarterly",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Deduct WINZ Childcare Subsidy before 40% rebate: (3200 - 1200) = NZ$2,000 net -> 40% = NZ$800.00."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "28000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3200.00",
+        "winzSubsidyNzd": "1200.00",
+        "childrenCount": "1",
+        "claimQuarter": "q2_jul_sep"
+      },
+      "expected": {
+        "quarterlyGrossFeeCents": "320000",
+        "quarterlyWinzCents": "120000",
+        "netEligibleFeeCents": "200000",
+        "quarterlyCreditCents": "80000",
+        "netOutOfPocketQuarterCents": "120000"
+      }
+    },
+    {
+      "id": "winz-exceeds-fee-floors-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "When WINZ Childcare Subsidy >= gross ECE fee, net eligible fee floors at NZ$0.00."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "20000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "1000.00",
+        "winzSubsidyNzd": "1500.00",
+        "childrenCount": "1",
+        "claimQuarter": "q2_jul_sep"
+      },
+      "expected": {
+        "netEligibleFeeCents": "0",
+        "quarterlyCreditCents": "0",
+        "netOutOfPocketQuarterCents": "0"
+      }
+    },
+    {
+      "id": "winz-deduction-weekly-mode",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Weekly mode: (NZ$350 - NZ$100) x 13 wks = NZ$3,250/qtr net -> 40% = NZ$1,300/qtr (NZ$100/wk)."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "32000.00",
+        "feeMode": "weekly",
+        "eceFeesNzd": "350.00",
+        "winzSubsidyNzd": "100.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyGrossFeeCents": "455000",
+        "quarterlyWinzCents": "130000",
+        "netEligibleFeeCents": "325000",
+        "quarterlyCreditCents": "130000",
+        "weeklyCreditEquivCents": "10000",
+        "netOutOfPocketQuarterCents": "195000"
+      }
+    },
+    {
+      "id": "weekly-300-full-120-wk",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "IRD headline example: NZ$300/wk x 13 wks = NZ$3,900/qtr -> NZ$1,560/qtr (NZ$120/wk)."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "30000.00",
+        "feeMode": "weekly",
+        "eceFeesNzd": "300.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "netEligibleFeeCents": "390000",
+        "quarterlyCreditCents": "156000",
+        "weeklyCreditEquivCents": "12000",
+        "netOutOfPocketQuarterCents": "234000",
+        "netOutOfPocketWeekCents": "18000"
+      }
+    },
+    {
+      "id": "weekly-450-two-kids-capped",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Two children combined NZ$450/wk (NZ$5,850/qtr) capped at NZ$1,560/qtr -> 26.67% effective rebate."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "34000.00",
+        "feeMode": "weekly",
+        "eceFeesNzd": "450.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "2",
+        "claimQuarter": "q4_jan_mar"
+      },
+      "expected": {
+        "netEligibleFeeCents": "585000",
+        "unabatedFeeCreditCents": "234000",
+        "quarterlyCreditCents": "156000",
+        "netOutOfPocketQuarterCents": "429000",
+        "effectiveRebateBps": "2667",
+        "capIsBinding": true
+      }
+    },
+    {
+      "id": "annual-income-140k-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual mode: NZ$140,000/yr / 4 = NZ$35,000/qtr exact -> full NZ$1,560/qtr."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "140000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "3500000",
+        "annualIncomeEstCents": "14000000",
+        "abatementCents": "0",
+        "quarterlyCreditCents": "156000"
+      }
+    },
+    {
+      "id": "annual-income-180k-mid",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual mode: NZ$180,000/yr / 4 = NZ$45,000/qtr -> NZ$700 abatement -> NZ$860/qtr."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "180000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "4500000",
+        "abatementCents": "70000",
+        "quarterlyCreditCents": "86000"
+      }
+    },
+    {
+      "id": "annual-income-200k-mid",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual mode: NZ$200,000/yr / 4 = NZ$50,000/qtr -> 15,000 x 7c = NZ$1,050 abatement -> NZ$510/qtr."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "200000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "2",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "5000000",
+        "completeExcessDollars": "15000",
+        "abatementCents": "105000",
+        "incomeAbatedCapCents": "51000",
+        "quarterlyCreditCents": "51000",
+        "weeklyCreditEquivCents": "3923",
+        "annualCreditEstCents": "204000"
+      }
+    },
+    {
+      "id": "annual-income-229140-5c",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual mode: NZ$229,140/yr / 4 = NZ$57,285/qtr -> NZ$1,559.95 abatement -> NZ$0.05/qtr."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "229140.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "5728500",
+        "abatementCents": "155995",
+        "quarterlyCreditCents": "5",
+        "atOrAboveUpperCutoff": false
+      }
+    },
+    {
+      "id": "annual-income-229143-99-keeps-5c",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Exact annual-to-complete-dollar floor (P2-01): NZ$229,143.99 / 4 = NZ$57,285.9975 -> floor((22914399 - 14000000) / 400) = 22,285 complete excess dollars -> NZ$1,559.95 abatement -> NZ$0.05/qtr."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "229143.99",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "5728599",
+        "completeExcessDollars": "22285",
+        "abatementCents": "155995",
+        "quarterlyCreditCents": "5",
+        "atOrAboveUpperCutoff": false
+      }
+    },
+    {
+      "id": "annual-income-229144-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual mode: NZ$229,144/yr / 4 = NZ$57,286/qtr -> s MH 5(3) NZ$1,560.00 abatement -> NZ$0.00."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "229144.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q3_oct_dec"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "5728600",
+        "abatementCents": "156000",
+        "quarterlyCreditCents": "0",
+        "atOrAboveUpperCutoff": true
+      }
+    },
+    {
+      "id": "annual-income-250k-zero",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual mode: NZ$250,000/yr well above cutoff -> NZ$0.00 credit, NZ$1,560.00 capped abatement."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "250000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "3plus",
+        "claimQuarter": "q4_jan_mar"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "6250000",
+        "abatementCents": "156000",
+        "quarterlyCreditCents": "0",
+        "atOrAboveUpperCutoff": true
+      }
+    },
+    {
+      "id": "cent-rounding-half-up-100-04",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Documented HALF_UP cent rounding: NZ$100.04 x 40% = NZ$40.016 -> NZ$40.02."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "30000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "100.04",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q1_apr_jun"
+      },
+      "expected": {
+        "unabatedFeeCreditCents": "4002",
+        "quarterlyCreditCents": "4002",
+        "netOutOfPocketQuarterCents": "6002"
+      }
+    },
+    {
+      "id": "annual-odd-cent-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Annual odd-cent exact floor: NZ$140,000.02 / 4 = NZ$35,000.005 -> floor(2 / 400) = 0 complete excess dollars, quarterly display floored to NZ$35,000.00."
+      ],
+      "input": {
+        "incomeMode": "annual",
+        "householdIncomeNzd": "140000.02",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "3900.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "1",
+        "claimQuarter": "q1_apr_jun"
+      },
+      "expected": {
+        "quarterlyIncomeCents": "3500000",
+        "completeExcessDollars": "0",
+        "abatementCents": "0",
+        "quarterlyCreditCents": "156000"
+      }
+    },
+    {
+      "id": "max-bounds-2m-50k",
+      "origin": "independent-hand-calculation",
+      "kind": "edge",
+      "ruleVersion": "nz-familyboost-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "nz-familyboost-2026"
+      ],
+      "derivation": [
+        "Upper input ceiling stress check: NZ$2,000,000/qtr income, NZ$50,000/qtr fee on last day of 2026."
+      ],
+      "input": {
+        "incomeMode": "quarterly",
+        "householdIncomeNzd": "2000000.00",
+        "feeMode": "quarterly",
+        "eceFeesNzd": "50000.00",
+        "winzSubsidyNzd": "0.00",
+        "childrenCount": "3plus",
+        "claimQuarter": "q4_jan_mar"
+      },
+      "expected": {
+        "abatementCents": "156000",
+        "quarterlyCreditCents": "0",
+        "netOutOfPocketQuarterCents": "5000000",
+        "atOrAboveUpperCutoff": true
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "30,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "800000000",
+      "extra": [
+        [
+          "30000.00",
+          3000000
+        ],
+        [
+          "35000.00",
+          3500000
+        ],
+        [
+          "57285.00",
+          5728500
+        ],
+        [
+          "57286.00",
+          5728600
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "30000.001",
+          null
+        ],
+        [
+          "8000000.01",
+          null
+        ]
+      ],
+      "basis": "NZ-FB-AMOUNT-001: Exact NZD cents (0.00..8000000.00) with decimal dot"
+    },
+    "fields": {
+      "householdIncomeField": {
+        "field": "householdIncomeNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "30000.00",
+          104000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "30,000.00",
+            null
+          ],
+          [
+            "30000.001",
+            null
+          ],
+          [
+            "8000000.01",
+            null
+          ],
+          [
+            "0.00",
+            104000
+          ]
+        ],
+        "basis": "NZ-FB-FIELD-INCOME"
+      },
+      "eceFeesField": {
+        "field": "eceFeesNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "2600.00",
+          104000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "2,600.00",
+            null
+          ],
+          [
+            "2600.123",
+            null
+          ],
+          [
+            "650000.01",
+            null
+          ],
+          [
+            "0.00",
+            0
+          ]
+        ],
+        "basis": "NZ-FB-FIELD-ECE-FEES"
+      },
+      "winzSubsidyField": {
+        "field": "winzSubsidyNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "0.00",
+          104000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "xyz",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ],
+          [
+            "650000.01",
+            null
+          ],
+          [
+            "600.00",
+            80000
+          ]
+        ],
+        "basis": "NZ-FB-FIELD-WINZ-SUBSIDY"
+      }
+    },
+    "boundaries": {
+      "abatementThreshold35kBoundary": {
+        "field": "householdIncomeNzd",
+        "outputId": "incomeAbatedCapCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "householdIncomeNzd": "35000.00",
+            "eceFeesNzd": "3900.00"
+          },
+          156000
+        ],
+        "at": [
+          {
+            "householdIncomeNzd": "35000.99",
+            "eceFeesNzd": "3900.00"
+          },
+          156000
+        ],
+        "after": [
+          {
+            "householdIncomeNzd": "35001.00",
+            "eceFeesNzd": "3900.00"
+          },
+          155993
+        ],
+        "basis": "NZ-FB-BOUNDARY-35K-THRESHOLD"
+      },
+      "upperCutoff57286Boundary": {
+        "field": "householdIncomeNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "householdIncomeNzd": "57285.00",
+            "eceFeesNzd": "3900.00"
+          },
+          5
+        ],
+        "at": [
+          {
+            "householdIncomeNzd": "57285.99",
+            "eceFeesNzd": "3900.00"
+          },
+          5
+        ],
+        "after": [
+          {
+            "householdIncomeNzd": "57286.00",
+            "eceFeesNzd": "3900.00"
+          },
+          0
+        ],
+        "basis": "NZ-FB-BOUNDARY-57286-CLIFF"
+      },
+      "abatementCap1560Boundary": {
+        "field": "householdIncomeNzd",
+        "outputId": "abatementCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "householdIncomeNzd": "57285.00",
+            "eceFeesNzd": "3900.00"
+          },
+          155995
+        ],
+        "at": [
+          {
+            "householdIncomeNzd": "57286.00",
+            "eceFeesNzd": "3900.00"
+          },
+          156000
+        ],
+        "after": [
+          {
+            "householdIncomeNzd": "60000.00",
+            "eceFeesNzd": "3900.00"
+          },
+          156000
+        ],
+        "basis": "NZ-FB-BOUNDARY-MH5-3-ABATEMENT-CAP-1560"
+      },
+      "feeCap3900Boundary": {
+        "field": "eceFeesNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "householdIncomeNzd": "30000.00",
+            "eceFeesNzd": "3899.00"
+          },
+          155960
+        ],
+        "at": [
+          {
+            "householdIncomeNzd": "30000.00",
+            "eceFeesNzd": "3900.00"
+          },
+          156000
+        ],
+        "after": [
+          {
+            "householdIncomeNzd": "30000.00",
+            "eceFeesNzd": "4550.00"
+          },
+          156000
+        ],
+        "basis": "NZ-FB-BOUNDARY-3900-FEE-CAP"
+      },
+      "winzZeroFloorBoundary": {
+        "field": "winzSubsidyNzd",
+        "outputId": "netEligibleFeeCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "eceFeesNzd": "2000.00",
+            "winzSubsidyNzd": "1999.00"
+          },
+          100
+        ],
+        "at": [
+          {
+            "eceFeesNzd": "2000.00",
+            "winzSubsidyNzd": "2000.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "eceFeesNzd": "2000.00",
+            "winzSubsidyNzd": "2500.00"
+          },
+          0
+        ],
+        "basis": "NZ-FB-BOUNDARY-WINZ-ZERO-FLOOR"
+      },
+      "midAbatementFeeVsCapBoundary": {
+        "field": "eceFeesNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "householdIncomeNzd": "45000.00",
+            "eceFeesNzd": "2149.00"
+          },
+          85960
+        ],
+        "at": [
+          {
+            "householdIncomeNzd": "45000.00",
+            "eceFeesNzd": "2150.00"
+          },
+          86000
+        ],
+        "after": [
+          {
+            "householdIncomeNzd": "45000.00",
+            "eceFeesNzd": "3900.00"
+          },
+          86000
+        ],
+        "basis": "NZ-FB-BOUNDARY-FEE-VS-CAP"
+      },
+      "annualCutoff229144Boundary": {
+        "field": "householdIncomeNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "incomeMode": "annual",
+            "householdIncomeNzd": "229140.00",
+            "eceFeesNzd": "3900.00"
+          },
+          5
+        ],
+        "at": [
+          {
+            "incomeMode": "annual",
+            "householdIncomeNzd": "229143.99",
+            "eceFeesNzd": "3900.00"
+          },
+          5
+        ],
+        "after": [
+          {
+            "incomeMode": "annual",
+            "householdIncomeNzd": "229144.00",
+            "eceFeesNzd": "3900.00"
+          },
+          0
+        ],
+        "basis": "NZ-FB-BOUNDARY-ANNUAL-229144"
+      },
+      "weekly300FeeCapBoundary": {
+        "field": "eceFeesNzd",
+        "outputId": "quarterlyCreditCents",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "feeMode": "weekly",
+            "eceFeesNzd": "299.00"
+          },
+          155480
+        ],
+        "at": [
+          {
+            "feeMode": "weekly",
+            "eceFeesNzd": "300.00"
+          },
+          156000
+        ],
+        "after": [
+          {
+            "feeMode": "weekly",
+            "eceFeesNzd": "400.00"
+          },
+          156000
+        ],
+        "basis": "NZ-FB-BOUNDARY-WEEKLY-300"
+      },
+      "completeDollarFloorBoundary": {
+        "field": "householdIncomeNzd",
+        "outputId": "completeExcessDollars",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          "42500.00",
+          7500
+        ],
+        "at": [
+          "42500.99",
+          7500
+        ],
+        "after": [
+          "42501.00",
+          7501
+        ],
+        "basis": "NZ-FB-BOUNDARY-MH5-2-FLOOR-DOLLARS"
+      },
+      "ruleTimelineBoundary": {
+        "field": "householdIncomeNzd",
+        "outputId": "quarterlyCreditCents",
+        "before": [
+          {
+            "householdIncomeNzd": "30000.00",
+            "evaluationDate": "2025-12-31"
+          },
+          null
+        ],
+        "at": [
+          {
+            "householdIncomeNzd": "30000.00",
+            "evaluationDate": "2026-01-01"
+          },
+          104000
+        ],
+        "after": [
+          {
+            "householdIncomeNzd": "30000.00",
+            "evaluationDate": "2026-12-31"
+          },
+          104000
+        ],
+        "basis": "NZ-FB-BOUNDARY-2026-TIMELINE"
+      }
+    }
+  }
+}

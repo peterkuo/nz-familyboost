@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en" data-region="NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="New Zealand IRD FamilyBoost 2026 Childcare Rebate Calculator: 40% rebate up to NZ$1,560/quarter (NZ$120/wk) per household, 7c per complete dollar abatement from NZ$35,000/qtr to NZ$57,286/qtr cutoff, WINZ Childcare Subsidy deduction — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NZ FamilyBoost Childcare Rebate 2026 Calculator">
+  <meta property="og:description" content="100% offline New Zealand IRD FamilyBoost 2026 calculator (Income Tax Act 2007 Subpart MH): 40% ECE rebate, NZ$1,560/quarter household cap, 7c/$1 abatement, NZ$57,286 cutoff.">
+  <title>NZ FamilyBoost Childcare Rebate 2026 Calculator</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="NZ">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16.5c.8-1.8 2-2.7 3.5-2.7s2.7.9 3.5 2.7"/></svg>
+          <strong id="appTitle" data-text="appTitle">NZ FamilyBoost 2026</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">NZ · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">NZ IRD FamilyBoost 2026 (40% rebate up to NZ$1,560/quarter, 7c/$1 abatement from NZ$35,000/quarter, cutoff NZ$57,286/quarter under Income Tax Act 2007 Subpart MH). Check ird.govt.nz/familyboost for any 2027 updates.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabelQuarter">Quarterly FamilyBoost Tax Credit (IRD 2026 · 40% Rate)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Full 40% Rate · No Abatement</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroPayOut" dir="ltr">NZ$1,040.00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">NZ$80.00/wk equiv. · Net ECE cost NZ$1,560.00/qtr (NZ$120.00/wk) · 40.00% effective rebate · Claim via myIR from 1 Jan</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barFeeLabel">Net Eligible ECE / qtr</span>
+            <div class="bar-track"><span id="barFeeFill" class="bar-fill" style="width:100%"></span></div>
+            <strong id="barFeeVal" class="bar-val num" dir="ltr">NZ$2,600.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCreditLabel">FamilyBoost Credit / qtr</span>
+            <div class="bar-track"><span id="barCreditFill" class="bar-fill is-winner" style="width:40%"></span></div>
+            <strong id="barCreditVal" class="bar-val num accent-text" dir="ltr">NZ$1,040.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barOopLabel">Net Out-of-Pocket / qtr</span>
+            <div class="bar-track"><span id="barOopFill" class="bar-fill" style="width:60%"></span></div>
+            <strong id="barOopVal" class="bar-val num" dir="ltr">NZ$1,560.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCapLabel">Income-Abated Cap</span>
+            <strong id="capOut" class="num accent-text" dir="ltr">NZ$1,560.00</strong>
+            <small id="capSub" class="cell-sub num" dir="ltr">Quarterly income NZ$30,000.00 (≈ NZ$120,000.00/yr) · Max cap NZ$1,560.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAbateLabel">Quarterly Abatement (s MH 5)</span>
+            <strong id="abateOut" class="num" dir="ltr">NZ$0.00</strong>
+            <small id="abateSub" class="cell-sub num" dir="ltr">Income ≤ NZ$35,000/qtr — zero abatement applied</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiWeeklyLabel">Weekly Equiv. &amp; Net Cost</span>
+            <strong id="weeklyOut" class="num accent-text" dir="ltr">NZ$80.00/wk</strong>
+            <small id="weeklySub" class="cell-sub num" dir="ltr">Rebate NZ$80.00/wk · Out-of-pocket NZ$120.00/wk (13-wk qtr)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAnnualLabel">Annualised Estimate (4 Qtrs)</span>
+            <strong id="annualOut" class="num" dir="ltr">NZ$4,160.00</strong>
+            <small id="annualSub" class="cell-sub num" dir="ltr">Rebate NZ$4,160.00/yr · Net ECE out-of-pocket NZ$6,240.00/yr</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="ok">Full 40% FamilyBoost active with zero income abatement (income ≤ NZ$35,000/qtr). You receive NZ$1,040.00/qtr (NZ$80.00/wk equiv.), lowering net ECE cost to NZ$1,560.00/qtr. Claim in myIR from 1 Jan.</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Quick NZ FamilyBoost 2026 Scenarios</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetFull40Btn" type="button" class="preset-btn" aria-pressed="true" data-text="presetFull40">Full 40% · $30k/qtr</button>
+            <button id="presetMaxCapBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMaxCap">Max $1,560 · 2 Kids</button>
+            <button id="presetAbatedBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetAbated180k">$180k/yr · Abated</button>
+            <button id="presetCliffBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetCliff57285">Cliff · $57,285</button>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <span class="label" data-text="incomeModeLabel">Household Income Basis (IRD Quarterly)</span>
+            <div class="seg-grid-2" role="group">
+              <button id="incomeModeQtrBtn" type="button" class="seg-btn" aria-pressed="true" data-text="incomeModeQtrBtn">Quarterly (Actual)</button>
+              <button id="incomeModeAnnBtn" type="button" class="seg-btn" aria-pressed="false" data-text="incomeModeAnnBtn">Annual (÷ 4 Est.)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="feeModeLabel">Licensed ECE Fees Basis (After 20 Hours ECE)</span>
+            <div class="seg-grid-2" role="group">
+              <button id="feeModeQtrBtn" type="button" class="seg-btn" aria-pressed="true" data-text="feeModeQtrBtn">Quarterly Invoice</button>
+              <button id="feeModeWkBtn" type="button" class="seg-btn" aria-pressed="false" data-text="feeModeWkBtn">Weekly (× 13 Est.)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <label for="incomeInput" id="incomeLabel" class="label" data-text="incomeLabelQtr">Quarterly Household Income (NZ$/qtr)</label>
+            <button id="setThresholdBtn" type="button" class="mini-action-btn" data-text="set35kBtn">= NZ$35k Threshold</button>
+          </div>
+          <div class="stepper">
+            <button id="incomeDown" type="button" aria-label="-1000 NZD">−1k</button>
+            <input size="1" id="incomeInput" type="text" inputmode="decimal" autocomplete="off" data-min="NZ$0.00" data-max="NZ$8000000.00" value="30000.00" dir="ltr">
+            <button id="incomeUp" type="button" aria-label="+1000 NZD">+1k</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <label for="feesInput" id="feesLabel" class="label" data-text="feesLabelQtr">Quarterly Licensed ECE Fees (NZ$/qtr)</label>
+            <button id="setFeeRefBtn" type="button" class="mini-action-btn" data-text="set3900Btn">= NZ$3,900 Cap Ref</button>
+          </div>
+          <div class="stepper">
+            <button id="feesDown" type="button" aria-label="-100 NZD">−100</button>
+            <input size="1" id="feesInput" type="text" inputmode="decimal" autocomplete="off" data-min="NZ$0.00" data-max="NZ$650000.00" value="2600.00" dir="ltr">
+            <button id="feesUp" type="button" aria-label="+100 NZD">+100</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="winzInput" id="winzLabel" class="label" data-text="winzLabelQtr">WINZ Childcare Subsidy / Donations to Deduct (NZ$/qtr)</label>
+          <div class="stepper">
+            <button id="winzDown" type="button" aria-label="-50 NZD">−50</button>
+            <input size="1" id="winzInput" type="text" inputmode="decimal" autocomplete="off" data-min="NZ$0.00" data-max="NZ$650000.00" value="0.00" dir="ltr">
+            <button id="winzUp" type="button" aria-label="+50 NZD">+50</button>
+          </div>
+        </div>
+
+        <div class="compact-pair-grid">
+          <div class="field">
+            <span class="label" data-text="childrenLabel">Children ≤5 in Licensed ECE</span>
+            <div class="seg-grid-3" role="group">
+              <button id="child1Btn" type="button" class="seg-btn" aria-pressed="true" data-text="child1Btn">1 Child</button>
+              <button id="child2Btn" type="button" class="seg-btn" aria-pressed="false" data-text="child2Btn">2 Kids</button>
+              <button id="child3Btn" type="button" class="seg-btn" aria-pressed="false" data-text="child3Btn">3+ Kids</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="quarterLabel">Claim Quarter (myIR Window)</span>
+            <div class="seg-grid-4" role="group">
+              <button id="q1Btn" type="button" class="seg-btn" aria-pressed="false" data-text="q1Btn">Apr–Jun</button>
+              <button id="q2Btn" type="button" class="seg-btn" aria-pressed="false" data-text="q2Btn">Jul–Sep</button>
+              <button id="q3Btn" type="button" class="seg-btn" aria-pressed="true" data-text="q3Btn">Oct–Dec</button>
+              <button id="q4Btn" type="button" class="seg-btn" aria-pressed="false" data-text="q4Btn">Jan–Mar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Exact BigInt NZD cents · 40% rebate (max NZ$1,560/qtr per household) · 7c/$1 abatement &gt; NZ$35,000/qtr · NZ$57,286 cutoff</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Active rule:</span>
+          <code id="traceRuleVal">nz-familyboost-2026</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Include my household income &amp; ECE fee # link when sharing</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Share</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copy</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Print</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Select and copy the NZ FamilyBoost 2026 summary:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Close</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Local informational estimate only (Income Tax Act 2007 Subpart MH · post-1 Jul 2025 40% / NZ$1,560 rules). Excludes voluntary donations, fundraising, unlicensed care &amp; children aged 6+. Verify in myIR (ird.govt.nz/familyboost).</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row" hidden>
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Share app link</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">2026 In-Force FamilyBoost Rules (From 1 July 2025)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">20 Hours ECE, WINZ Subsidy &amp; Quarterly myIR Claims</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Privacy &amp; 100% Local Calculation</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="nz-familyboost.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-familyboost&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>

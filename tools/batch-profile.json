@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NZ-FB-AMOUNT-001: Exact NZD cents (0.00..8000000.00) with decimal dot",
+      "regional": true
+    },
+    "householdIncomeField": {
+      "kind": "field",
+      "basis": "NZ-FB-FIELD-INCOME",
+      "regional": true
+    },
+    "eceFeesField": {
+      "kind": "field",
+      "basis": "NZ-FB-FIELD-ECE-FEES",
+      "regional": true
+    },
+    "winzSubsidyField": {
+      "kind": "field",
+      "basis": "NZ-FB-FIELD-WINZ-SUBSIDY",
+      "regional": true
+    },
+    "abatementThreshold35kBoundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-35K-THRESHOLD",
+      "regional": true
+    },
+    "upperCutoff57286Boundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-57286-CLIFF",
+      "regional": true
+    },
+    "abatementCap1560Boundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-MH5-3-ABATEMENT-CAP-1560",
+      "regional": true
+    },
+    "feeCap3900Boundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-3900-FEE-CAP",
+      "regional": true
+    },
+    "winzZeroFloorBoundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-WINZ-ZERO-FLOOR",
+      "regional": true
+    },
+    "midAbatementFeeVsCapBoundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-FEE-VS-CAP",
+      "regional": true
+    },
+    "annualCutoff229144Boundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-ANNUAL-229144",
+      "regional": true
+    },
+    "weekly300FeeCapBoundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-WEEKLY-300",
+      "regional": true
+    },
+    "completeDollarFloorBoundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-MH5-2-FLOOR-DOLLARS",
+      "regional": true
+    },
+    "ruleTimelineBoundary": {
+      "kind": "boundary",
+      "basis": "NZ-FB-BOUNDARY-2026-TIMELINE",
+      "regional": true
+    }
+  }
+}

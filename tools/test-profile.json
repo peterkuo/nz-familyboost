@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "紐西蘭 IRD FamilyBoost 托兒退稅 2026（Income Tax Act 2007 Subpart MH 暨 2025-07-01 擴大新制：40% 退稅率、每戶每季上限 NZ$1,560／每週 NZ$120、季所得 NZ$35,000 起每整元扣減 7c、NZ$57,286 歸零斷崖、20 Hours ECE 與 WINZ Childcare Subsidy 扣除）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵盤、手機觸控與離線單檔查核",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "nz-familyboost-2026",
+      "name": "切換季／年家庭所得與季／週 ECE 費用模式，輸入家庭所得、合法 ECE 帳單費用與 WINZ Childcare Subsidy，即時核對每季 40% 退稅額（每戶上限 NZ$1,560）、7c 整元扣減明細、等值週退稅、年化預估與扣除後自付額",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見每季 FamilyBoost 退稅額、等值週退稅與自付額明細",
+          "fallback": "保留完整數值輸入、加減微調、情境切換與明細數字可讀性",
+          "reason": "紐西蘭家長於手機快速估算每季 myIR 申報可領取之 FamilyBoost 托兒退稅額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "橫向寬度下無水平捲動或遮蓋，所有操作熱區 ≥ 44px",
+          "fallback": "維持垂直捲動與完整輸入結果對照",
+          "reason": "行動裝置橫向檢視與平板觸控畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "1280×800 左輸入右結果雙欄一屏收斂，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄卡片，保留全部功能",
+          "reason": "桌面瀏覽器核對 40% 上限 NZ$1,560、7c 扣減帶與 NZ$57,286 歸零斷崖"
+        }
+      ]
+    }
+  ]
+}
