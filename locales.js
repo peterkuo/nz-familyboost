@@ -119,7 +119,7 @@ const messages = {
     pastAll: 'Show all versions',
     installApple: 'In Safari, tap Share → Add to Home Screen to use offline.',
     installAndroid: 'In Chrome, tap Menu (⋮) → Add to Home screen to install.',
-    author: 'Built by TaiOne — 100% offline, open-source regional statutory calculators.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     feedback: 'Report issue / suggestion / wish'
   }
